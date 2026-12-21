@@ -1,0 +1,1310 @@
+<?xml version="1.0" encoding= "UTF-8" ?>
+<configuration name="MCXA344" xsi:schemaLocation="http://mcuxpresso.nxp.com/XSD/mex_configuration_19 http://mcuxpresso.nxp.com/XSD/mex_configuration_19.xsd" uuid="f0800944-8f26-4ef8-9269-731d0102939d" version="19" xmlns="http://mcuxpresso.nxp.com/XSD/mex_configuration_19" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+   <common>
+      <processor>MCXA344</processor>
+      <package>MCXA344VLL</package>
+      <mcu_data>ksdk2_0</mcu_data>
+      <cores selected="cm33_core0">
+         <core name="Cortex-M33" id="cm33_core0" description="M33 core"/>
+      </cores>
+      <description></description>
+   </common>
+   <preferences>
+      <validate_boot_init_only>true</validate_boot_init_only>
+      <generate_code_modified_registers_only>false</generate_code_modified_registers_only>
+      <custom_copyright>
+         <text>/*
+ * Copyright 2026 NXP
+ * All rights reserved.
+ *
+ * SPDX-License-Identifier: BSD-3-Clause
+ */
+</text>
+         <enabled>true</enabled>
+      </custom_copyright>
+      <output_path_overrides>
+         <rule>
+            <description>freemaster_cfg</description>
+            <enabled>true</enabled>
+            <regex>source/freemaster_cfg.h</regex>
+            <replacement>board/freemaster_cfg.h</replacement>
+         </rule>
+      </output_path_overrides>
+      <update_include_paths>true</update_include_paths>
+      <enable_parallel_routing>true</enable_parallel_routing>
+      <generate_registers_defines>false</generate_registers_defines>
+   </preferences>
+   <tools>
+      <pins name="Pins" version="17.0" enabled="true" update_project_code="true">
+         <generated_project_files>
+            <file path="board/pin_mux.c" update_enabled="true"/>
+            <file path="board/pin_mux.h" update_enabled="true"/>
+         </generated_project_files>
+         <pins_profile>
+            <processor_version>26.09.10</processor_version>
+            <pin_labels>
+               <pin_label pin_num="76" pin_signal="P0_0/TMS/SWDIO/LPUART0_RTS_B/LPSPI0_PCS0/CT_INP0" label="SWDIO" identifier="SWDIO"/>
+               <pin_label pin_num="77" pin_signal="P0_1/TCLK/SWCLK/LPUART0_CTS_B/LPSPI0_SDI/CT_INP1" label="SWCLK" identifier="SWCLK"/>
+               <pin_label pin_num="24" pin_signal="P2_2/TRIG_IN6/LPUART0_RTS_B/LPUART2_TXD/CT_INP12/CT2_MAT2/SMARTDMA_PIO26/ADC0_A4/CMP0_IN0/CMP1_INN4/CMP2_INN4" label="LPUART2_TXD" identifier="LPUART2_TXD"/>
+               <pin_label pin_num="25" pin_signal="P2_3/WUU0_IN19/TRIG_IN7/LPUART0_CTS_B/LPUART2_RXD/CT_INP13/CT2_MAT3/SMARTDMA_PIO27/ADC0_A3/CMP1_IN0/ADC1_A4" label="LPUART2_RXD" identifier="LPUART2_RXD"/>
+               <pin_label pin_num="57" pin_signal="P3_18/CT2_MAT0/PWM0_X0/PWM1_X0/SMARTDMA_PIO18" label="RED_LED" identifier="RED_LED"/>
+               <pin_label pin_num="56" pin_signal="P3_19/CT2_MAT1/PWM0_X1/PWM1_X1/SMARTDMA_PIO19" label="GREEN_LED" identifier="GREEN_LED"/>
+               <pin_label pin_num="54" pin_signal="P3_21/TRIG_OUT1/LPUART1_TXD/CT2_MAT3/PWM0_X3/PWM1_B3/SMARTDMA_PIO21" label="BLUE_LED" identifier="BLUE_LED"/>
+               <pin_label pin_num="29" pin_signal="P2_7/TRIG_IN5/CT_INP19/CT1_MAT3/SMARTDMA_PIO31/VREFI/ADC1_A7/ADC0_A7" label="M1_CURR_A" identifier="M1_CURR_A"/>
+               <pin_label pin_num="3" pin_signal="P1_10/LPUART1_RTS_B/LPI2C0_SDAS/CT2_MAT0/SMARTDMA_PIO6/CAN0_TXD/ADC1_A8" label="M1_CURR_B" identifier="M1_CURR_B"/>
+               <pin_label pin_num="49" pin_signal="P3_30/TRIG_OUT6/LPI2C1_SCLS/CT0_MAT2/PWM1_A0/SMARTDMA_PIO30/ADC1_A21" label="M1_CURR_C" identifier="M1_CURR_C"/>
+               <pin_label pin_num="97" pin_signal="P1_4/WUU0_IN8/FREQME_CLK_IN0/LPSPI0_PCS3/LPUART2_RXD/CT1_MAT2/SMARTDMA_PIO0/ADC0_A20/CMP0_IN2" label="M1_VOLT_DC" identifier="M1_VOLT_DC"/>
+               <pin_label pin_num="26" pin_signal="P2_4/LPUART2_CTS_B/CT_INP14/CT1_MAT0/SMARTDMA_PIO28/ADC0_A1/CMP2_IN0" label="M1_CURR_DC" identifier="M1_CURR_DC"/>
+               <pin_label pin_num="73" pin_signal="P3_0/WUU0_IN22/TRIG_IN0/LPUART3_RXD/CT_INP16/PWM0_A0/PWM1_X0/SMARTDMA_PIO0" label="M1_PWM0_A_TOP" identifier="M1_PWM0_A_TOP"/>
+               <pin_label pin_num="72" pin_signal="P3_1/TRIG_IN1/LPUART3_TXD/CT_INP17/PWM0_B0/PWM1_X1/SMARTDMA_PIO1/FREQME_CLK_OUT0" label="M1_PWM0_A_BOT" identifier="M1_PWM0_A_BOT"/>
+               <pin_label pin_num="69" pin_signal="P3_8/WUU0_IN23/TRIG_IN3/LPSPI1_SDO/LPUART1_RXD/CT_INP4/PWM0_A1/SMARTDMA_PIO8/CLKOUT" label="M1_PWM0_B_TOP" identifier="M1_PWM0_B_TOP"/>
+               <pin_label pin_num="67" pin_signal="P3_10/TRIG_IN5/LPSPI1_SCK/LPUART1_RTS_B/CT1_MAT0/PWM0_A2/SMARTDMA_PIO10" label="M1_PWM0_C_TOP" identifier="M1_PWM0_C_TOP"/>
+               <pin_label pin_num="68" pin_signal="P3_9/TRIG_IN4/LPSPI1_SDI/LPUART1_TXD/CT_INP5/PWM0_B1/SMARTDMA_PIO9" label="M1_PWM0_B_BOT" identifier="M1_PWM0_B_BOT"/>
+               <pin_label pin_num="66" pin_signal="P3_11/WUU0_IN24/TRIG_IN6/LPSPI1_PCS0/LPUART1_CTS_B/CT1_MAT1/PWM0_B2/SMARTDMA_PIO11" label="M1_PWM0_C_BOT" identifier="M1_PWM0_C_BOT"/>
+               <pin_label pin_num="16" pin_signal="P4_2/WUU0_IN16/CLKOUT/LPUART3_RXD/PWM0_A2/SMARTDMA_PIO22" label="M1_EXECUTION_TIME" identifier="M1_EXECUTION_TIME"/>
+               <pin_label pin_num="34" pin_signal="P2_12/WUU0_IN20/LPSPI1_SCK/LPUART1_RXD/CT0_MAT0/SMARTDMA_PIO16/CAN0_RXD/ADC0_A5/OPAMP0_INP" label="OPAMP0_INP" identifier="OPAMP0_INP"/>
+               <pin_label pin_num="35" pin_signal="P2_13/TRIG_IN8/LPSPI1_SDO/LPUART1_TXD/CT0_MAT1/SMARTDMA_PIO17/CAN0_TXD/ADC1_A5/OPAMP0_INN" label="OPAMP0_INN" identifier="OPAMP0_INN"/>
+               <pin_label pin_num="36" pin_signal="P2_15/WUU0_IN21/TRIG_OUT4/LPSPI1_SDI/LPUART1_RTS_B/CT0_MAT2/SMARTDMA_PIO18/OPAMP0_OUT/ADC0_A2/CMP0_INP4" label="OPAMP0_OUT" identifier="OPAMP0_OUT"/>
+               <pin_label pin_num="37" pin_signal="P2_16/LPSPI1_SDI/LPUART1_RTS_B/CT0_MAT2/SMARTDMA_PIO19/ADC0_A6/OPAMP1_INP" label="OPAMP1_INP" identifier="OPAMP1_INP"/>
+               <pin_label pin_num="38" pin_signal="P2_17/TRIG_IN9/LPSPI1_PCS0/LPUART1_CTS_B/CT0_MAT3/SMARTDMA_PIO20/ADC1_A6/OPAMP1_INN" label="OPAMP1_INN" identifier="OPAMP1_INN"/>
+               <pin_label pin_num="39" pin_signal="P2_19/TRIG_OUT5/SMARTDMA_PIO21/ADC1_A2/OPAMP1_OUT/CMP1_INP4" label="OPAMP1_OUT" identifier="OPAMP1_OUT"/>
+               <pin_label pin_num="22" pin_signal="P2_0/WUU0_IN18/TRIG_IN6/LPUART0_RXD/CT_INP16/CT2_MAT0/SMARTDMA_PIO24/ADC0_A0/OPAMP2_INP" label="OPAMP2_INP" identifier="OPAMP2_INP"/>
+               <pin_label pin_num="23" pin_signal="P2_1/TRIG_IN7/LPUART0_TXD/CT_INP17/CT2_MAT1/SMARTDMA_PIO25/ADC1_A0/OPAMP2_INN" label="OPAMP2_INN" identifier="OPAMP2_INN"/>
+               <pin_label pin_num="28" pin_signal="P2_6/TRIG_OUT4/LPSPI1_PCS1/CT_INP18/CT1_MAT2/SMARTDMA_PIO30/ADC1_A3/OPAMP2_OUT/CMP2_INP4" label="OPAMP2_OUT" identifier="OPAMP2_OUT"/>
+               <pin_label pin_num="6" pin_signal="P1_13/TRIG_IN3/LPI2C1_SCL/LPUART2_TXD/CT2_MAT3/SMARTDMA_PIO9/CAN0_TXD/ADC1_A11" label="M1_HALL_A" identifier="M1_HALL_A"/>
+               <pin_label pin_num="48" pin_signal="P3_31/LPTMR0_ALT2/TRIG_IN10/LPI2C1_SDAS/CT0_MAT3/PWM1_B0/SMARTDMA_PIO31/ADC1_A20" label="M1_HALL_B" identifier="M1_HALL_B"/>
+               <pin_label pin_num="21" pin_signal="P4_7/TRIG_IN5/LPUART3_RTS_B/CT_INP7/PWM0_B0/SMARTDMA_PIO27" label="M1_HALL_C" identifier="M1_HALL_C"/>
+               <pin_label pin_num="98" pin_signal="P1_5/FREQME_CLK_IN1/LPSPI0_PCS2/LPUART2_TXD/CT1_MAT3/SMARTDMA_PIO1/ADC0_A21/CMP1_IN2" label="M2_CURR_DC" identifier="M2_CURR_DC"/>
+               <pin_label pin_num="94" pin_signal="P1_3/WUU0_IN7/TRIG_OUT1/LPSPI0_PCS0/LPI2C1_SCLS/CT1_MAT1/CT_INP1/CAN0_RXD/ADC0_A19/CMP0_IN1" label="M2_VOLT_DC" identifier="M2_VOLT_DC"/>
+               <pin_label pin_num="99" pin_signal="P1_6/TRIG_IN2/LPSPI0_PCS1/LPUART2_RTS_B/CT_INP6/SMARTDMA_PIO2/CAN0_TXD/ADC0_A22" label="M2_CURR_A" identifier="M2_CURR_A"/>
+               <pin_label pin_num="7" pin_signal="P1_14/LPI2C1_SCLS/LPUART2_RTS_B/SMARTDMA_PIO10/ADC1_A12" label="M2_CURR_B" identifier="M2_CURR_B"/>
+               <pin_label pin_num="27" pin_signal="P2_5/LPUART2_RTS_B/CT_INP15/CT1_MAT1/SMARTDMA_PIO29/ADC1_A1" label="M2_CURR_C" identifier="M2_CURR_C"/>
+               <pin_label pin_num="59" pin_signal="P3_16/CT_INP8/PWM1_A0/SMARTDMA_PIO16" label="M2_PWM1_A_TOP" identifier="M2_PWM1_A_TOP"/>
+               <pin_label pin_num="61" pin_signal="P3_14/WUU0_IN25/LPUART2_RXD/LPUART3_CTS_B/CT_INP6/PWM0_X2/PWM1_A1/SMARTDMA_PIO14" label="M2_PWM1_B_TOP" identifier="M2_PWM1_B_TOP"/>
+               <pin_label pin_num="63" pin_signal="P3_12/LPUART2_RTS_B/LPUART3_TXD/CT1_MAT2/PWM0_X0/PWM1_A2/SMARTDMA_PIO12" label="M2_PWM1_C_TOP" identifier="M2_PWM1_C_TOP"/>
+               <pin_label pin_num="58" pin_signal="P3_17/CT_INP9/PWM1_B0/SMARTDMA_PIO17" label="M2_PWM1_A_BOT" identifier="M2_PWM1_A_BOT"/>
+               <pin_label pin_num="60" pin_signal="P3_15/LPUART2_TXD/LPUART3_RTS_B/CT_INP7/PWM0_X3/PWM1_B1/SMARTDMA_PIO15" label="M2_PWM1_B_BOT" identifier="M2_PWM1_B_BOT"/>
+               <pin_label pin_num="62" pin_signal="P3_13/LPUART2_CTS_B/LPUART3_RXD/CT1_MAT3/PWM0_X1/PWM1_B2/SMARTDMA_PIO13" label="M2_PWM1_C_BOT" identifier="M2_PWM1_C_BOT"/>
+               <pin_label pin_num="91" pin_signal="P1_0/WUU0_IN6/LPTMR0_ALT3/TRIG_IN0/LPSPI0_SDO/LPI2C1_SDA/CT_INP4/CT0_MAT2/ADC0_A16/CMP0_IN3" label="M2_HALL_A" identifier="M2_HALL_A"/>
+               <pin_label pin_num="70" pin_signal="P3_7/TRIG_IN2/LPSPI1_PCS2/LPUART3_CTS_B/PWM0_B3/PWM1_B0/SMARTDMA_PIO7" label="M2_HALL_B" identifier="M2_HALL_B"/>
+               <pin_label pin_num="20" pin_signal="P4_6/TRIG_IN4/LPUART3_CTS_B/CT_INP6/PWM0_A0/SMARTDMA_PIO26" label="M2_HALL_C" identifier="M2_HALL_C"/>
+               <pin_label pin_num="42" pin_signal="P2_23/TRIG_OUT5/CT2_MAT3" label="ADC_TRIG" identifier="ADC_TRIG"/>
+               <pin_label pin_num="19" pin_signal="P4_5/TRIG_OUT3/LPUART3_TXD/PWM0_B1/SMARTDMA_PIO25" label="M2_EXECUTION_TIME" identifier="M2_EXECUTION_TIME"/>
+            </pin_labels>
+            <external_user_signals>
+               <properties/>
+            </external_user_signals>
+         </pins_profile>
+         <functions_list>
+            <function name="BOARD_InitPins_SWD">
+               <description>Configures pin routing and optionally pin electrical features.</description>
+               <options>
+                  <callFromInitBoot>true</callFromInitBoot>
+                  <prefix>BOARD_INITPINS_</prefix>
+                  <coreID>cm33_core0</coreID>
+                  <enableClock>true</enableClock>
+               </options>
+               <dependencies>
+                  <dependency resourceType="Peripheral" resourceId="SWD" description="Peripheral SWD signals are routed in the Pins Tool, but the peripheral is not initialized in the Peripherals Tool." problem_level="1" source="Pins:BOARD_InitPins_SWD">
+                     <feature name="initialized" evaluation="equal">
+                        <data>true</data>
+                     </feature>
+                  </dependency>
+                  <dependency resourceType="SWComponent" resourceId="platform.drivers.common" description="Pins initialization requires the COMMON Driver in the project." problem_level="2" source="Pins:BOARD_InitPins_SWD">
+                     <feature name="enabled" evaluation="equal" configuration="cm33_core0">
+                        <data>true</data>
+                     </feature>
+                  </dependency>
+               </dependencies>
+               <pins>
+                  <pin peripheral="SWD" signal="SWDIO" pin_num="76" pin_signal="P0_0/TMS/SWDIO/LPUART0_RTS_B/LPSPI0_PCS0/CT_INP0"/>
+                  <pin peripheral="SWD" signal="SWCLK" pin_num="77" pin_signal="P0_1/TCLK/SWCLK/LPUART0_CTS_B/LPSPI0_SDI/CT_INP1"/>
+               </pins>
+            </function>
+            <function name="BOARD_InitPins_UART">
+               <description>Configures pin routing and optionally pin electrical features.</description>
+               <options>
+                  <callFromInitBoot>true</callFromInitBoot>
+                  <prefix>BOARD_INITPINS_</prefix>
+                  <coreID>cm33_core0</coreID>
+                  <enableClock>true</enableClock>
+               </options>
+               <dependencies>
+                  <dependency resourceType="Peripheral" resourceId="LPUART2" description="Peripheral LPUART2 signals are routed in the Pins Tool, but the peripheral is not initialized in the Peripherals Tool." problem_level="1" source="Pins:BOARD_InitPins_UART">
+                     <feature name="initialized" evaluation="equal">
+                        <data>true</data>
+                     </feature>
+                  </dependency>
+                  <dependency resourceType="SWComponent" resourceId="platform.drivers.common" description="Pins initialization requires the COMMON Driver in the project." problem_level="2" source="Pins:BOARD_InitPins_UART">
+                     <feature name="enabled" evaluation="equal" configuration="cm33_core0">
+                        <data>true</data>
+                     </feature>
+                  </dependency>
+                  <dependency resourceType="SWComponent" resourceId="platform.drivers.port" description="Pins initialization requires the PORT Driver in the project." problem_level="2" source="Pins:BOARD_InitPins_UART">
+                     <feature name="enabled" evaluation="equal" configuration="cm33_core0">
+                        <data>true</data>
+                     </feature>
+                  </dependency>
+               </dependencies>
+               <pins>
+                  <pin peripheral="LPUART2" signal="TX" pin_num="24" pin_signal="P2_2/TRIG_IN6/LPUART0_RTS_B/LPUART2_TXD/CT_INP12/CT2_MAT2/SMARTDMA_PIO26/ADC0_A4/CMP0_IN0/CMP1_INN4/CMP2_INN4"/>
+                  <pin peripheral="LPUART2" signal="RX" pin_num="25" pin_signal="P2_3/WUU0_IN19/TRIG_IN7/LPUART0_CTS_B/LPUART2_RXD/CT_INP13/CT2_MAT3/SMARTDMA_PIO27/ADC0_A3/CMP1_IN0/ADC1_A4"/>
+               </pins>
+            </function>
+            <function name="BOARD_InitPins_LED">
+               <description>Configures pin routing and optionally pin electrical features.</description>
+               <options>
+                  <callFromInitBoot>true</callFromInitBoot>
+                  <prefix>BOARD_INITPINS_</prefix>
+                  <coreID>cm33_core0</coreID>
+                  <enableClock>true</enableClock>
+               </options>
+               <dependencies>
+                  <dependency resourceType="SWComponent" resourceId="platform.drivers.common" description="Pins initialization requires the COMMON Driver in the project." problem_level="2" source="Pins:BOARD_InitPins_LED">
+                     <feature name="enabled" evaluation="equal" configuration="cm33_core0">
+                        <data>true</data>
+                     </feature>
+                  </dependency>
+                  <dependency resourceType="SWComponent" resourceId="platform.drivers.port" description="Pins initialization requires the PORT Driver in the project." problem_level="2" source="Pins:BOARD_InitPins_LED">
+                     <feature name="enabled" evaluation="equal" configuration="cm33_core0">
+                        <data>true</data>
+                     </feature>
+                  </dependency>
+                  <dependency resourceType="SWComponent" resourceId="platform.drivers.gpio" description="Pins initialization requires the GPIO Driver in the project." problem_level="2" source="Pins:BOARD_InitPins_LED">
+                     <feature name="enabled" evaluation="equal" configuration="cm33_core0">
+                        <data>true</data>
+                     </feature>
+                  </dependency>
+               </dependencies>
+               <pins>
+                  <pin peripheral="GPIO3" signal="GPIO, 18" pin_num="57" pin_signal="P3_18/CT2_MAT0/PWM0_X0/PWM1_X0/SMARTDMA_PIO18">
+                     <pin_features>
+                        <pin_feature name="direction" value="OUTPUT"/>
+                     </pin_features>
+                  </pin>
+                  <pin peripheral="GPIO3" signal="GPIO, 19" pin_num="56" pin_signal="P3_19/CT2_MAT1/PWM0_X1/PWM1_X1/SMARTDMA_PIO19">
+                     <pin_features>
+                        <pin_feature name="direction" value="OUTPUT"/>
+                     </pin_features>
+                  </pin>
+                  <pin peripheral="GPIO3" signal="GPIO, 21" pin_num="54" pin_signal="P3_21/TRIG_OUT1/LPUART1_TXD/CT2_MAT3/PWM0_X3/PWM1_B3/SMARTDMA_PIO21">
+                     <pin_features>
+                        <pin_feature name="direction" value="OUTPUT"/>
+                     </pin_features>
+                  </pin>
+               </pins>
+            </function>
+            <function name="BOARD_InitPins_ADC">
+               <description>Configures pin routing and optionally pin electrical features.</description>
+               <options>
+                  <callFromInitBoot>true</callFromInitBoot>
+                  <coreID>cm33_core0</coreID>
+                  <enableClock>true</enableClock>
+               </options>
+               <dependencies>
+                  <dependency resourceType="Peripheral" resourceId="ADC0" description="Peripheral ADC0 signals are routed in the Pins Tool, but the peripheral is not initialized in the Peripherals Tool." problem_level="1" source="Pins:BOARD_InitPins_ADC">
+                     <feature name="initialized" evaluation="equal">
+                        <data>true</data>
+                     </feature>
+                  </dependency>
+                  <dependency resourceType="Peripheral" resourceId="ADC1" description="Peripheral ADC1 signals are routed in the Pins Tool, but the peripheral is not initialized in the Peripherals Tool." problem_level="1" source="Pins:BOARD_InitPins_ADC">
+                     <feature name="initialized" evaluation="equal">
+                        <data>true</data>
+                     </feature>
+                  </dependency>
+                  <dependency resourceType="SWComponent" resourceId="platform.drivers.common" description="Pins initialization requires the COMMON Driver in the project." problem_level="2" source="Pins:BOARD_InitPins_ADC">
+                     <feature name="enabled" evaluation="equal" configuration="cm33_core0">
+                        <data>true</data>
+                     </feature>
+                  </dependency>
+                  <dependency resourceType="SWComponent" resourceId="platform.drivers.port" description="Pins initialization requires the PORT Driver in the project." problem_level="2" source="Pins:BOARD_InitPins_ADC">
+                     <feature name="enabled" evaluation="equal" configuration="cm33_core0">
+                        <data>true</data>
+                     </feature>
+                  </dependency>
+               </dependencies>
+               <pins>
+                  <pin peripheral="ADC0" signal="A, 7" pin_num="29" pin_signal="P2_7/TRIG_IN5/CT_INP19/CT1_MAT3/SMARTDMA_PIO31/VREFI/ADC1_A7/ADC0_A7"/>
+                  <pin peripheral="ADC1" signal="A, 8" pin_num="3" pin_signal="P1_10/LPUART1_RTS_B/LPI2C0_SDAS/CT2_MAT0/SMARTDMA_PIO6/CAN0_TXD/ADC1_A8"/>
+                  <pin peripheral="ADC1" signal="A, 21" pin_num="49" pin_signal="P3_30/TRIG_OUT6/LPI2C1_SCLS/CT0_MAT2/PWM1_A0/SMARTDMA_PIO30/ADC1_A21"/>
+                  <pin peripheral="ADC0" signal="A, 1" pin_num="26" pin_signal="P2_4/LPUART2_CTS_B/CT_INP14/CT1_MAT0/SMARTDMA_PIO28/ADC0_A1/CMP2_IN0"/>
+                  <pin peripheral="ADC0" signal="A, 20" pin_num="97" pin_signal="P1_4/WUU0_IN8/FREQME_CLK_IN0/LPSPI0_PCS3/LPUART2_RXD/CT1_MAT2/SMARTDMA_PIO0/ADC0_A20/CMP0_IN2"/>
+                  <pin peripheral="ADC0" signal="A, 22" pin_num="99" pin_signal="P1_6/TRIG_IN2/LPSPI0_PCS1/LPUART2_RTS_B/CT_INP6/SMARTDMA_PIO2/CAN0_TXD/ADC0_A22"/>
+                  <pin peripheral="ADC1" signal="A, 12" pin_num="7" pin_signal="P1_14/LPI2C1_SCLS/LPUART2_RTS_B/SMARTDMA_PIO10/ADC1_A12"/>
+                  <pin peripheral="ADC1" signal="A, 1" pin_num="27" pin_signal="P2_5/LPUART2_RTS_B/CT_INP15/CT1_MAT1/SMARTDMA_PIO29/ADC1_A1"/>
+                  <pin peripheral="ADC0" signal="A, 21" pin_num="98" pin_signal="P1_5/FREQME_CLK_IN1/LPSPI0_PCS2/LPUART2_TXD/CT1_MAT3/SMARTDMA_PIO1/ADC0_A21/CMP1_IN2"/>
+                  <pin peripheral="ADC0" signal="A, 19" pin_num="94" pin_signal="P1_3/WUU0_IN7/TRIG_OUT1/LPSPI0_PCS0/LPI2C1_SCLS/CT1_MAT1/CT_INP1/CAN0_RXD/ADC0_A19/CMP0_IN1"/>
+               </pins>
+            </function>
+            <function name="BOARD_InitPins_PWM">
+               <description>Configures pin routing and optionally pin electrical features.</description>
+               <options>
+                  <callFromInitBoot>true</callFromInitBoot>
+                  <prefix>BOARD_INITPINS_</prefix>
+                  <coreID>cm33_core0</coreID>
+                  <enableClock>true</enableClock>
+               </options>
+               <dependencies>
+                  <dependency resourceType="Peripheral" resourceId="FLEXPWM0" description="Peripheral FLEXPWM0 signals are routed in the Pins Tool, but the peripheral is not initialized in the Peripherals Tool." problem_level="1" source="Pins:BOARD_InitPins_PWM">
+                     <feature name="initialized" evaluation="equal">
+                        <data>true</data>
+                     </feature>
+                  </dependency>
+                  <dependency resourceType="Peripheral" resourceId="FLEXPWM1" description="Peripheral FLEXPWM1 signals are routed in the Pins Tool, but the peripheral is not initialized in the Peripherals Tool." problem_level="1" source="Pins:BOARD_InitPins_PWM">
+                     <feature name="initialized" evaluation="equal">
+                        <data>true</data>
+                     </feature>
+                  </dependency>
+                  <dependency resourceType="SWComponent" resourceId="platform.drivers.common" description="Pins initialization requires the COMMON Driver in the project." problem_level="2" source="Pins:BOARD_InitPins_PWM">
+                     <feature name="enabled" evaluation="equal" configuration="cm33_core0">
+                        <data>true</data>
+                     </feature>
+                  </dependency>
+                  <dependency resourceType="SWComponent" resourceId="platform.drivers.port" description="Pins initialization requires the PORT Driver in the project." problem_level="2" source="Pins:BOARD_InitPins_PWM">
+                     <feature name="enabled" evaluation="equal" configuration="cm33_core0">
+                        <data>true</data>
+                     </feature>
+                  </dependency>
+               </dependencies>
+               <pins>
+                  <pin peripheral="FLEXPWM0" signal="A, 0" pin_num="73" pin_signal="P3_0/WUU0_IN22/TRIG_IN0/LPUART3_RXD/CT_INP16/PWM0_A0/PWM1_X0/SMARTDMA_PIO0">
+                     <pin_features>
+                        <pin_feature name="direction" value="OUTPUT"/>
+                     </pin_features>
+                  </pin>
+                  <pin peripheral="FLEXPWM0" signal="B, 0" pin_num="72" pin_signal="P3_1/TRIG_IN1/LPUART3_TXD/CT_INP17/PWM0_B0/PWM1_X1/SMARTDMA_PIO1/FREQME_CLK_OUT0">
+                     <pin_features>
+                        <pin_feature name="direction" value="OUTPUT"/>
+                     </pin_features>
+                  </pin>
+                  <pin peripheral="FLEXPWM0" signal="A, 1" pin_num="69" pin_signal="P3_8/WUU0_IN23/TRIG_IN3/LPSPI1_SDO/LPUART1_RXD/CT_INP4/PWM0_A1/SMARTDMA_PIO8/CLKOUT">
+                     <pin_features>
+                        <pin_feature name="direction" value="OUTPUT"/>
+                     </pin_features>
+                  </pin>
+                  <pin peripheral="FLEXPWM0" signal="B, 1" pin_num="68" pin_signal="P3_9/TRIG_IN4/LPSPI1_SDI/LPUART1_TXD/CT_INP5/PWM0_B1/SMARTDMA_PIO9">
+                     <pin_features>
+                        <pin_feature name="direction" value="OUTPUT"/>
+                     </pin_features>
+                  </pin>
+                  <pin peripheral="FLEXPWM0" signal="A, 2" pin_num="67" pin_signal="P3_10/TRIG_IN5/LPSPI1_SCK/LPUART1_RTS_B/CT1_MAT0/PWM0_A2/SMARTDMA_PIO10">
+                     <pin_features>
+                        <pin_feature name="direction" value="OUTPUT"/>
+                     </pin_features>
+                  </pin>
+                  <pin peripheral="FLEXPWM0" signal="B, 2" pin_num="66" pin_signal="P3_11/WUU0_IN24/TRIG_IN6/LPSPI1_PCS0/LPUART1_CTS_B/CT1_MAT1/PWM0_B2/SMARTDMA_PIO11">
+                     <pin_features>
+                        <pin_feature name="direction" value="OUTPUT"/>
+                     </pin_features>
+                  </pin>
+                  <pin peripheral="FLEXPWM1" signal="A, 0" pin_num="59" pin_signal="P3_16/CT_INP8/PWM1_A0/SMARTDMA_PIO16">
+                     <pin_features>
+                        <pin_feature name="direction" value="OUTPUT"/>
+                     </pin_features>
+                  </pin>
+                  <pin peripheral="FLEXPWM1" signal="B, 0" pin_num="58" pin_signal="P3_17/CT_INP9/PWM1_B0/SMARTDMA_PIO17">
+                     <pin_features>
+                        <pin_feature name="direction" value="OUTPUT"/>
+                     </pin_features>
+                  </pin>
+                  <pin peripheral="FLEXPWM1" signal="A, 1" pin_num="61" pin_signal="P3_14/WUU0_IN25/LPUART2_RXD/LPUART3_CTS_B/CT_INP6/PWM0_X2/PWM1_A1/SMARTDMA_PIO14">
+                     <pin_features>
+                        <pin_feature name="direction" value="OUTPUT"/>
+                     </pin_features>
+                  </pin>
+                  <pin peripheral="FLEXPWM1" signal="B, 1" pin_num="60" pin_signal="P3_15/LPUART2_TXD/LPUART3_RTS_B/CT_INP7/PWM0_X3/PWM1_B1/SMARTDMA_PIO15">
+                     <pin_features>
+                        <pin_feature name="direction" value="OUTPUT"/>
+                     </pin_features>
+                  </pin>
+                  <pin peripheral="FLEXPWM1" signal="A, 2" pin_num="63" pin_signal="P3_12/LPUART2_RTS_B/LPUART3_TXD/CT1_MAT2/PWM0_X0/PWM1_A2/SMARTDMA_PIO12">
+                     <pin_features>
+                        <pin_feature name="direction" value="OUTPUT"/>
+                     </pin_features>
+                  </pin>
+                  <pin peripheral="FLEXPWM1" signal="B, 2" pin_num="62" pin_signal="P3_13/LPUART2_CTS_B/LPUART3_RXD/CT1_MAT3/PWM0_X1/PWM1_B2/SMARTDMA_PIO13">
+                     <pin_features>
+                        <pin_feature name="direction" value="OUTPUT"/>
+                     </pin_features>
+                  </pin>
+               </pins>
+            </function>
+            <function name="BOARD_InitPins_iOpAmp">
+               <description>Configures pin routing and optionally pin electrical features.</description>
+               <options>
+                  <callFromInitBoot>false</callFromInitBoot>
+                  <prefix>BOARD_INITPINS_</prefix>
+                  <coreID>cm33_core0</coreID>
+                  <enableClock>true</enableClock>
+               </options>
+               <dependencies>
+                  <dependency resourceType="Peripheral" resourceId="OPAMP0" description="Peripheral OPAMP0 signals are routed in the Pins Tool, but the peripheral is not initialized in the Peripherals Tool." problem_level="1" source="Pins:BOARD_InitPins_iOpAmp">
+                     <feature name="initialized" evaluation="equal">
+                        <data>true</data>
+                     </feature>
+                  </dependency>
+                  <dependency resourceType="Peripheral" resourceId="OPAMP1" description="Peripheral OPAMP1 signals are routed in the Pins Tool, but the peripheral is not initialized in the Peripherals Tool." problem_level="1" source="Pins:BOARD_InitPins_iOpAmp">
+                     <feature name="initialized" evaluation="equal">
+                        <data>true</data>
+                     </feature>
+                  </dependency>
+                  <dependency resourceType="Peripheral" resourceId="OPAMP2" description="Peripheral OPAMP2 signals are routed in the Pins Tool, but the peripheral is not initialized in the Peripherals Tool." problem_level="1" source="Pins:BOARD_InitPins_iOpAmp">
+                     <feature name="initialized" evaluation="equal">
+                        <data>true</data>
+                     </feature>
+                  </dependency>
+                  <dependency resourceType="SWComponent" resourceId="platform.drivers.common" description="Pins initialization requires the COMMON Driver in the project." problem_level="2" source="Pins:BOARD_InitPins_iOpAmp">
+                     <feature name="enabled" evaluation="equal" configuration="cm33_core0">
+                        <data>true</data>
+                     </feature>
+                  </dependency>
+                  <dependency resourceType="SWComponent" resourceId="platform.drivers.port" description="Pins initialization requires the PORT Driver in the project." problem_level="2" source="Pins:BOARD_InitPins_iOpAmp">
+                     <feature name="enabled" evaluation="equal" configuration="cm33_core0">
+                        <data>true</data>
+                     </feature>
+                  </dependency>
+               </dependencies>
+               <pins>
+                  <pin peripheral="OPAMP0" signal="op_inp, 0" pin_num="34" pin_signal="P2_12/WUU0_IN20/LPSPI1_SCK/LPUART1_RXD/CT0_MAT0/SMARTDMA_PIO16/CAN0_RXD/ADC0_A5/OPAMP0_INP"/>
+                  <pin peripheral="OPAMP0" signal="op_inn, 0" pin_num="35" pin_signal="P2_13/TRIG_IN8/LPSPI1_SDO/LPUART1_TXD/CT0_MAT1/SMARTDMA_PIO17/CAN0_TXD/ADC1_A5/OPAMP0_INN"/>
+                  <pin peripheral="OPAMP0" signal="OUT" pin_num="36" pin_signal="P2_15/WUU0_IN21/TRIG_OUT4/LPSPI1_SDI/LPUART1_RTS_B/CT0_MAT2/SMARTDMA_PIO18/OPAMP0_OUT/ADC0_A2/CMP0_INP4"/>
+                  <pin peripheral="OPAMP1" signal="op_inp, 0" pin_num="37" pin_signal="P2_16/LPSPI1_SDI/LPUART1_RTS_B/CT0_MAT2/SMARTDMA_PIO19/ADC0_A6/OPAMP1_INP"/>
+                  <pin peripheral="OPAMP1" signal="op_inn, 0" pin_num="38" pin_signal="P2_17/TRIG_IN9/LPSPI1_PCS0/LPUART1_CTS_B/CT0_MAT3/SMARTDMA_PIO20/ADC1_A6/OPAMP1_INN"/>
+                  <pin peripheral="OPAMP1" signal="OUT" pin_num="39" pin_signal="P2_19/TRIG_OUT5/SMARTDMA_PIO21/ADC1_A2/OPAMP1_OUT/CMP1_INP4"/>
+                  <pin peripheral="OPAMP2" signal="op_inp, 0" pin_num="22" pin_signal="P2_0/WUU0_IN18/TRIG_IN6/LPUART0_RXD/CT_INP16/CT2_MAT0/SMARTDMA_PIO24/ADC0_A0/OPAMP2_INP"/>
+                  <pin peripheral="OPAMP2" signal="op_inn, 0" pin_num="23" pin_signal="P2_1/TRIG_IN7/LPUART0_TXD/CT_INP17/CT2_MAT1/SMARTDMA_PIO25/ADC1_A0/OPAMP2_INN"/>
+                  <pin peripheral="OPAMP2" signal="OUT" pin_num="28" pin_signal="P2_6/TRIG_OUT4/LPSPI1_PCS1/CT_INP18/CT1_MAT2/SMARTDMA_PIO30/ADC1_A3/OPAMP2_OUT/CMP2_INP4"/>
+               </pins>
+            </function>
+            <function name="BOARD_InitPins_Internal_CMP">
+               <description>Configures pin routing and optionally pin electrical features.</description>
+               <options>
+                  <callFromInitBoot>true</callFromInitBoot>
+                  <coreID>cm33_core0</coreID>
+                  <enableClock>true</enableClock>
+               </options>
+               <dependencies>
+                  <dependency resourceType="Peripheral" resourceId="CMP2" description="Peripheral CMP2 signals are routed in the Pins Tool, but the peripheral is not initialized in the Peripherals Tool." problem_level="1" source="Pins:BOARD_InitPins_Internal_CMP">
+                     <feature name="initialized" evaluation="equal">
+                        <data>true</data>
+                     </feature>
+                  </dependency>
+                  <dependency resourceType="Peripheral" resourceId="FLEXPWM0" description="Peripheral FLEXPWM0 signals are routed in the Pins Tool, but the peripheral is not initialized in the Peripherals Tool." problem_level="1" source="Pins:BOARD_InitPins_Internal_CMP">
+                     <feature name="initialized" evaluation="equal">
+                        <data>true</data>
+                     </feature>
+                  </dependency>
+                  <dependency resourceType="Peripheral" resourceId="CMP1" description="Peripheral CMP1 signals are routed in the Pins Tool, but the peripheral is not initialized in the Peripherals Tool." problem_level="1" source="Pins:BOARD_InitPins_Internal_CMP">
+                     <feature name="initialized" evaluation="equal">
+                        <data>true</data>
+                     </feature>
+                  </dependency>
+                  <dependency resourceType="Peripheral" resourceId="FLEXPWM1" description="Peripheral FLEXPWM1 signals are routed in the Pins Tool, but the peripheral is not initialized in the Peripherals Tool." problem_level="1" source="Pins:BOARD_InitPins_Internal_CMP">
+                     <feature name="initialized" evaluation="equal">
+                        <data>true</data>
+                     </feature>
+                  </dependency>
+                  <dependency resourceType="SWComponent" resourceId="platform.drivers.common" description="Pins initialization requires the COMMON Driver in the project." problem_level="2" source="Pins:BOARD_InitPins_Internal_CMP">
+                     <feature name="enabled" evaluation="equal" configuration="cm33_core0">
+                        <data>true</data>
+                     </feature>
+                  </dependency>
+                  <dependency resourceType="SWComponent" resourceId="platform.drivers.port" description="Pins initialization requires the PORT Driver in the project." problem_level="2" source="Pins:BOARD_InitPins_Internal_CMP">
+                     <feature name="enabled" evaluation="equal" configuration="cm33_core0">
+                        <data>true</data>
+                     </feature>
+                  </dependency>
+                  <dependency resourceType="SWComponent" resourceId="platform.drivers.inputmux" description="Pins initialization requires the INPUTMUX Driver in the project." problem_level="2" source="Pins:BOARD_InitPins_Internal_CMP">
+                     <feature name="enabled" evaluation="equal" configuration="cm33_core0">
+                        <data>true</data>
+                     </feature>
+                  </dependency>
+               </dependencies>
+               <pins>
+                  <pin peripheral="CMP2" signal="IN, 0P" pin_num="26" pin_signal="P2_4/LPUART2_CTS_B/CT_INP14/CT1_MAT0/SMARTDMA_PIO28/ADC0_A1/CMP2_IN0"/>
+                  <pin peripheral="FLEXPWM0" signal="PWM_FAULT_TRG_CH, 0" pin_num="" pin_signal="cmp2_out"/>
+                  <pin peripheral="CMP1" signal="IN, 2P" pin_num="98" pin_signal="P1_5/FREQME_CLK_IN1/LPSPI0_PCS2/LPUART2_TXD/CT1_MAT3/SMARTDMA_PIO1/ADC0_A21/CMP1_IN2"/>
+                  <pin peripheral="FLEXPWM1" signal="PWM_FAULT_TRG_CH, 0" pin_num="" pin_signal="cmp1_out"/>
+               </pins>
+            </function>
+            <function name="BOARD_InitPins_Hall_GPIO">
+               <description>Configures pin routing and optionally pin electrical features.</description>
+               <options>
+                  <callFromInitBoot>false</callFromInitBoot>
+                  <prefix>BOARD_INITPINS_GPIO_</prefix>
+                  <coreID>cm33_core0</coreID>
+                  <enableClock>true</enableClock>
+               </options>
+               <dependencies>
+                  <dependency resourceType="SWComponent" resourceId="platform.drivers.common" description="Pins initialization requires the COMMON Driver in the project." problem_level="2" source="Pins:BOARD_InitPins_Hall_GPIO">
+                     <feature name="enabled" evaluation="equal" configuration="cm33_core0">
+                        <data>true</data>
+                     </feature>
+                  </dependency>
+                  <dependency resourceType="SWComponent" resourceId="platform.drivers.port" description="Pins initialization requires the PORT Driver in the project." problem_level="2" source="Pins:BOARD_InitPins_Hall_GPIO">
+                     <feature name="enabled" evaluation="equal" configuration="cm33_core0">
+                        <data>true</data>
+                     </feature>
+                  </dependency>
+                  <dependency resourceType="SWComponent" resourceId="platform.drivers.gpio" description="Pins initialization requires the GPIO Driver in the project." problem_level="2" source="Pins:BOARD_InitPins_Hall_GPIO">
+                     <feature name="enabled" evaluation="equal" configuration="cm33_core0">
+                        <data>true</data>
+                     </feature>
+                  </dependency>
+               </dependencies>
+               <pins>
+                  <pin peripheral="GPIO1" signal="GPIO, 13" pin_num="6" pin_signal="P1_13/TRIG_IN3/LPI2C1_SCL/LPUART2_TXD/CT2_MAT3/SMARTDMA_PIO9/CAN0_TXD/ADC1_A11">
+                     <pin_features>
+                        <pin_feature name="direction" value="INPUT"/>
+                        <pin_feature name="pull_select" value="up"/>
+                     </pin_features>
+                  </pin>
+                  <pin peripheral="GPIO3" signal="GPIO, 31" pin_num="48" pin_signal="P3_31/LPTMR0_ALT2/TRIG_IN10/LPI2C1_SDAS/CT0_MAT3/PWM1_B0/SMARTDMA_PIO31/ADC1_A20">
+                     <pin_features>
+                        <pin_feature name="direction" value="INPUT"/>
+                        <pin_feature name="pull_select" value="up"/>
+                     </pin_features>
+                  </pin>
+                  <pin peripheral="GPIO4" signal="GPIO, 7" pin_num="21" pin_signal="P4_7/TRIG_IN5/LPUART3_RTS_B/CT_INP7/PWM0_B0/SMARTDMA_PIO27">
+                     <pin_features>
+                        <pin_feature name="direction" value="INPUT"/>
+                        <pin_feature name="pull_select" value="up"/>
+                     </pin_features>
+                  </pin>
+                  <pin peripheral="GPIO1" signal="GPIO, 0" pin_num="91" pin_signal="P1_0/WUU0_IN6/LPTMR0_ALT3/TRIG_IN0/LPSPI0_SDO/LPI2C1_SDA/CT_INP4/CT0_MAT2/ADC0_A16/CMP0_IN3">
+                     <pin_features>
+                        <pin_feature name="direction" value="INPUT"/>
+                        <pin_feature name="pull_select" value="up"/>
+                     </pin_features>
+                  </pin>
+                  <pin peripheral="GPIO3" signal="GPIO, 7" pin_num="70" pin_signal="P3_7/TRIG_IN2/LPSPI1_PCS2/LPUART3_CTS_B/PWM0_B3/PWM1_B0/SMARTDMA_PIO7">
+                     <pin_features>
+                        <pin_feature name="direction" value="INPUT"/>
+                        <pin_feature name="pull_select" value="up"/>
+                     </pin_features>
+                  </pin>
+                  <pin peripheral="GPIO4" signal="GPIO, 6" pin_num="20" pin_signal="P4_6/TRIG_IN4/LPUART3_CTS_B/CT_INP6/PWM0_A0/SMARTDMA_PIO26">
+                     <pin_features>
+                        <pin_feature name="direction" value="INPUT"/>
+                        <pin_feature name="pull_select" value="up"/>
+                     </pin_features>
+                  </pin>
+               </pins>
+            </function>
+            <function name="BOARD_InitPins_Hall">
+               <description>Configures pin routing and optionally pin electrical features.</description>
+               <options>
+                  <callFromInitBoot>true</callFromInitBoot>
+                  <prefix>BOARD_INITPINS_</prefix>
+                  <coreID>cm33_core0</coreID>
+                  <enableClock>true</enableClock>
+               </options>
+               <dependencies>
+                  <dependency resourceType="Peripheral" resourceId="AOI0" description="Peripheral AOI0 signals are routed in the Pins Tool, but the peripheral is not initialized in the Peripherals Tool." problem_level="1" source="Pins:BOARD_InitPins_Hall">
+                     <feature name="initialized" evaluation="equal">
+                        <data>true</data>
+                     </feature>
+                  </dependency>
+                  <dependency resourceType="Peripheral" resourceId="CTIMER1" description="Peripheral CTIMER1 signals are routed in the Pins Tool, but the peripheral is not initialized in the Peripherals Tool." problem_level="1" source="Pins:BOARD_InitPins_Hall">
+                     <feature name="initialized" evaluation="equal">
+                        <data>true</data>
+                     </feature>
+                  </dependency>
+                  <dependency resourceType="Peripheral" resourceId="AOI1" description="Peripheral AOI1 signals are routed in the Pins Tool, but the peripheral is not initialized in the Peripherals Tool." problem_level="1" source="Pins:BOARD_InitPins_Hall">
+                     <feature name="initialized" evaluation="equal">
+                        <data>true</data>
+                     </feature>
+                  </dependency>
+                  <dependency resourceType="Peripheral" resourceId="CTIMER2" description="Peripheral CTIMER2 signals are routed in the Pins Tool, but the peripheral is not initialized in the Peripherals Tool." problem_level="1" source="Pins:BOARD_InitPins_Hall">
+                     <feature name="initialized" evaluation="equal">
+                        <data>true</data>
+                     </feature>
+                  </dependency>
+                  <dependency resourceType="SWComponent" resourceId="platform.drivers.common" description="Pins initialization requires the COMMON Driver in the project." problem_level="2" source="Pins:BOARD_InitPins_Hall">
+                     <feature name="enabled" evaluation="equal" configuration="cm33_core0">
+                        <data>true</data>
+                     </feature>
+                  </dependency>
+                  <dependency resourceType="SWComponent" resourceId="platform.drivers.port" description="Pins initialization requires the PORT Driver in the project." problem_level="2" source="Pins:BOARD_InitPins_Hall">
+                     <feature name="enabled" evaluation="equal" configuration="cm33_core0">
+                        <data>true</data>
+                     </feature>
+                  </dependency>
+                  <dependency resourceType="SWComponent" resourceId="platform.drivers.inputmux" description="Pins initialization requires the INPUTMUX Driver in the project." problem_level="2" source="Pins:BOARD_InitPins_Hall">
+                     <feature name="enabled" evaluation="equal" configuration="cm33_core0">
+                        <data>true</data>
+                     </feature>
+                  </dependency>
+               </dependencies>
+               <pins>
+                  <pin peripheral="AOI0" signal="IN, 0" pin_num="6" pin_signal="P1_13/TRIG_IN3/LPI2C1_SCL/LPUART2_TXD/CT2_MAT3/SMARTDMA_PIO9/CAN0_TXD/ADC1_A11">
+                     <pin_features>
+                        <pin_feature name="pull_select" value="up"/>
+                     </pin_features>
+                  </pin>
+                  <pin peripheral="AOI0" signal="IN, 5" pin_num="48" pin_signal="P3_31/LPTMR0_ALT2/TRIG_IN10/LPI2C1_SDAS/CT0_MAT3/PWM1_B0/SMARTDMA_PIO31/ADC1_A20">
+                     <pin_features>
+                        <pin_feature name="pull_select" value="up"/>
+                     </pin_features>
+                  </pin>
+                  <pin peripheral="AOI0" signal="IN, 10" pin_num="21" pin_signal="P4_7/TRIG_IN5/LPUART3_RTS_B/CT_INP7/PWM0_B0/SMARTDMA_PIO27">
+                     <pin_features>
+                        <pin_feature name="pull_select" value="up"/>
+                     </pin_features>
+                  </pin>
+                  <pin peripheral="CTIMER1" signal="CAPTURE, 0" pin_num="" pin_signal="aoi0_out0"/>
+                  <pin peripheral="CTIMER1" signal="CAPTURE, 1" pin_num="" pin_signal="aoi0_out1"/>
+                  <pin peripheral="CTIMER1" signal="CAPTURE, 2" pin_num="" pin_signal="aoi0_out2"/>
+                  <pin peripheral="AOI1" signal="IN, 0" pin_num="91" pin_signal="P1_0/WUU0_IN6/LPTMR0_ALT3/TRIG_IN0/LPSPI0_SDO/LPI2C1_SDA/CT_INP4/CT0_MAT2/ADC0_A16/CMP0_IN3">
+                     <pin_features>
+                        <pin_feature name="pull_select" value="up"/>
+                     </pin_features>
+                  </pin>
+                  <pin peripheral="AOI1" signal="IN, 5" pin_num="70" pin_signal="P3_7/TRIG_IN2/LPSPI1_PCS2/LPUART3_CTS_B/PWM0_B3/PWM1_B0/SMARTDMA_PIO7">
+                     <pin_features>
+                        <pin_feature name="pull_select" value="up"/>
+                     </pin_features>
+                  </pin>
+                  <pin peripheral="AOI1" signal="IN, 10" pin_num="20" pin_signal="P4_6/TRIG_IN4/LPUART3_CTS_B/CT_INP6/PWM0_A0/SMARTDMA_PIO26">
+                     <pin_features>
+                        <pin_feature name="pull_select" value="up"/>
+                     </pin_features>
+                  </pin>
+                  <pin peripheral="CTIMER2" signal="CAPTURE, 0" pin_num="" pin_signal="aoi1_out0"/>
+                  <pin peripheral="CTIMER2" signal="CAPTURE, 1" pin_num="" pin_signal="aoi1_out1"/>
+                  <pin peripheral="CTIMER2" signal="CAPTURE, 2" pin_num="" pin_signal="aoi1_out2"/>
+               </pins>
+            </function>
+            <function name="BOARD_InitPins_Execution_Time">
+               <description>Configures pin routing and optionally pin electrical features.</description>
+               <options>
+                  <callFromInitBoot>true</callFromInitBoot>
+                  <prefix>BOARD_INITPINS_</prefix>
+                  <coreID>cm33_core0</coreID>
+                  <enableClock>true</enableClock>
+               </options>
+               <dependencies>
+                  <dependency resourceType="SWComponent" resourceId="platform.drivers.common" description="Pins initialization requires the COMMON Driver in the project." problem_level="2" source="Pins:BOARD_InitPins_Execution_Time">
+                     <feature name="enabled" evaluation="equal" configuration="cm33_core0">
+                        <data>true</data>
+                     </feature>
+                  </dependency>
+                  <dependency resourceType="SWComponent" resourceId="platform.drivers.gpio" description="Pins initialization requires the GPIO Driver in the project." problem_level="2" source="Pins:BOARD_InitPins_Execution_Time">
+                     <feature name="enabled" evaluation="equal" configuration="cm33_core0">
+                        <data>true</data>
+                     </feature>
+                  </dependency>
+               </dependencies>
+               <pins>
+                  <pin peripheral="GPIO4" signal="GPIO, 2" pin_num="16" pin_signal="P4_2/WUU0_IN16/CLKOUT/LPUART3_RXD/PWM0_A2/SMARTDMA_PIO22">
+                     <pin_features>
+                        <pin_feature name="direction" value="OUTPUT"/>
+                        <pin_feature name="pull_enable" value="enable"/>
+                     </pin_features>
+                  </pin>
+                  <pin peripheral="GPIO4" signal="GPIO, 5" pin_num="19" pin_signal="P4_5/TRIG_OUT3/LPUART3_TXD/PWM0_B1/SMARTDMA_PIO25">
+                     <pin_features>
+                        <pin_feature name="direction" value="OUTPUT"/>
+                     </pin_features>
+                  </pin>
+               </pins>
+            </function>
+            <function name="BOARD_InitPins_ADC_Trigger">
+               <description>Configures pin routing and optionally pin electrical features.</description>
+               <options>
+                  <callFromInitBoot>true</callFromInitBoot>
+                  <coreID>cm33_core0</coreID>
+                  <enableClock>true</enableClock>
+               </options>
+               <dependencies>
+                  <dependency resourceType="Peripheral" resourceId="INPUTMUX0" description="Peripheral INPUTMUX0 signals are routed in the Pins Tool, but the peripheral is not initialized in the Peripherals Tool." problem_level="1" source="Pins:BOARD_InitPins_ADC_Trigger">
+                     <feature name="initialized" evaluation="equal">
+                        <data>true</data>
+                     </feature>
+                  </dependency>
+                  <dependency resourceType="Peripheral" resourceId="AOI0" description="Peripheral AOI0 signals are routed in the Pins Tool, but the peripheral is not initialized in the Peripherals Tool." problem_level="1" source="Pins:BOARD_InitPins_ADC_Trigger">
+                     <feature name="initialized" evaluation="equal">
+                        <data>true</data>
+                     </feature>
+                  </dependency>
+                  <dependency resourceType="SWComponent" resourceId="platform.drivers.common" description="Pins initialization requires the COMMON Driver in the project." problem_level="2" source="Pins:BOARD_InitPins_ADC_Trigger">
+                     <feature name="enabled" evaluation="equal" configuration="cm33_core0">
+                        <data>true</data>
+                     </feature>
+                  </dependency>
+                  <dependency resourceType="SWComponent" resourceId="platform.drivers.inputmux" description="Pins initialization requires the INPUTMUX Driver in the project." problem_level="2" source="Pins:BOARD_InitPins_ADC_Trigger">
+                     <feature name="enabled" evaluation="equal" configuration="cm33_core0">
+                        <data>true</data>
+                     </feature>
+                  </dependency>
+               </dependencies>
+               <pins>
+                  <pin peripheral="INPUTMUX0" signal="TRIG_OUT, 5" pin_num="42" pin_signal="P2_23/TRIG_OUT5/CT2_MAT3"/>
+                  <pin peripheral="AOI0" signal="IN, 15" pin_num="" pin_signal="pwm0_sm0_mux_trig0"/>
+                  <pin peripheral="INPUTMUX0" signal="TRIG_OUT_SEL, 5" pin_num="" pin_signal="aoi0_out3"/>
+               </pins>
+            </function>
+         </functions_list>
+      </pins>
+      <clocks name="Clocks" version="20.0" enabled="true" update_project_code="true">
+         <generated_project_files>
+            <file path="board/clock_config.c" update_enabled="true"/>
+            <file path="board/clock_config.h" update_enabled="true"/>
+         </generated_project_files>
+         <clocks_profile>
+            <processor_version>26.09.10</processor_version>
+         </clocks_profile>
+         <clock_configurations>
+            <clock_configuration name="BOARD_BootClockRUN" id_prefix="" prefix_user_defined="false">
+               <description></description>
+               <options/>
+               <dependencies>
+                  <dependency resourceType="SWComponent" resourceId="platform.drivers.common" description="Clocks initialization requires the COMMON Driver in the project." problem_level="2" source="Clocks:BOARD_BootClockRUN">
+                     <feature name="enabled" evaluation="equal" configuration="cm33_core0">
+                        <data>true</data>
+                     </feature>
+                  </dependency>
+                  <dependency resourceType="SWComponent" resourceId="platform.drivers.clock" description="Clocks initialization requires the CLOCK Driver in the project." problem_level="2" source="Clocks:BOARD_BootClockRUN">
+                     <feature name="enabled" evaluation="equal" configuration="cm33_core0">
+                        <data>true</data>
+                     </feature>
+                  </dependency>
+                  <dependency resourceType="SWComponent" resourceId="platform.drivers.mcx_spc" description="Clocks initialization requires the MCX_SPC Driver in the project." problem_level="2" source="Clocks:BOARD_BootClockRUN">
+                     <feature name="enabled" evaluation="equal" configuration="cm33_core0">
+                        <data>true</data>
+                     </feature>
+                  </dependency>
+               </dependencies>
+               <clock_sources/>
+               <clock_outputs>
+                  <clock_output id="ADC_clock.outFreq" value="60 MHz" locked="false" accuracy=""/>
+                  <clock_output id="BUS_clock.outFreq" value="90 MHz" locked="false" accuracy=""/>
+                  <clock_output id="CLK_1M_clock.outFreq" value="1 MHz" locked="false" accuracy=""/>
+                  <clock_output id="CLK_45M_clock.outFreq" value="45 MHz" locked="false" accuracy=""/>
+                  <clock_output id="CMP1_FUNC_DIV_clock.outFreq" value="20 MHz" locked="false" accuracy=""/>
+                  <clock_output id="CMP2_FUNC_DIV_clock.outFreq" value="20 MHz" locked="false" accuracy=""/>
+                  <clock_output id="CPU_clock.outFreq" value="180 MHz" locked="false" accuracy=""/>
+                  <clock_output id="CTIMER0_clock.outFreq" value="180 MHz" locked="false" accuracy=""/>
+                  <clock_output id="CTIMER1_clock.outFreq" value="180 MHz" locked="false" accuracy=""/>
+                  <clock_output id="CTIMER2_clock.outFreq" value="180 MHz" locked="false" accuracy=""/>
+                  <clock_output id="FREQME_reference_clock.outFreq" value="12 MHz" locked="false" accuracy=""/>
+                  <clock_output id="FREQME_target_clock.outFreq" value="12 MHz" locked="false" accuracy=""/>
+                  <clock_output id="FRO_12M_DIV_clock.outFreq" value="12 MHz" locked="false" accuracy=""/>
+                  <clock_output id="FRO_12M_clock.outFreq" value="12 MHz" locked="false" accuracy=""/>
+                  <clock_output id="FRO_HF_DIV_clock.outFreq" value="180 MHz" locked="false" accuracy=""/>
+                  <clock_output id="FRO_HF_clock.outFreq" value="180 MHz" locked="false" accuracy=""/>
+                  <clock_output id="LPUART2_clock.outFreq" value="12 MHz" locked="false" accuracy=""/>
+                  <clock_output id="MAIN_clock.outFreq" value="180 MHz" locked="false" accuracy=""/>
+                  <clock_output id="Slow_clock.outFreq" value="30 MHz" locked="false" accuracy=""/>
+                  <clock_output id="System_clock.outFreq" value="180 MHz" locked="false" accuracy=""/>
+                  <clock_output id="TRACE_clock.outFreq" value="90 MHz" locked="false" accuracy=""/>
+                  <clock_output id="UTICK0_clock.outFreq" value="1 MHz" locked="false" accuracy=""/>
+                  <clock_output id="WWDT0_clock.outFreq" value="1 MHz" locked="false" accuracy=""/>
+               </clock_outputs>
+               <clock_settings>
+                  <setting id="VDD_CORE" value="voltage_1v2" locked="false"/>
+                  <setting id="ADC_CLKDIV_MRCC0_MRCC_ADC_CLKDIV_HALT" value="ON" locked="false"/>
+                  <setting id="CMP1_FUNC_CLKDIV_MRCC0_MRCC_CMP1_FUNC_CLKDIV_HALT" value="ON" locked="false"/>
+                  <setting id="CMP2_FUNC_CLKDIV_MRCC0_MRCC_CMP2_FUNC_CLKDIV_HALT" value="ON" locked="false"/>
+                  <setting id="CTIMER0_CLKDIV_MRCC0_MRCC_CTIMER0_CLKDIV_HALT" value="ON" locked="false"/>
+                  <setting id="CTIMER1_CLKDIV_MRCC0_MRCC_CTIMER1_CLKDIV_HALT" value="ON" locked="false"/>
+                  <setting id="CTIMER2_CLKDIV_MRCC0_MRCC_CTIMER2_CLKDIV_HALT" value="ON" locked="false"/>
+                  <setting id="FROHFDIV_SYSCON_FROHFDIV_HALT" value="RUN" locked="false"/>
+                  <setting id="FROLFDIV_SYSCON_FROLFDIV_HALT" value="RUN" locked="false"/>
+                  <setting id="LPUART2_CLKDIV_MRCC0_MRCC_LPUART2_CLKDIV_HALT" value="ON" locked="false"/>
+                  <setting id="MRCC.ADC_CLKDIV.scale" value="3" locked="false"/>
+                  <setting id="MRCC.ADC_CLKSEL.sel" value="SCG.FRO_HF_clock" locked="false"/>
+                  <setting id="MRCC.CMP0_FUNC_CLKDIV.scale" value="9" locked="false"/>
+                  <setting id="MRCC.CMP0_RR_CLKDIV.scale" value="9" locked="false"/>
+                  <setting id="MRCC.CMP1_FUNC_CLKDIV.scale" value="9" locked="false"/>
+                  <setting id="MRCC.CMP1_RR_CLKSEL.sel" value="SYSCON.FRO_HF_DIV_clock" locked="false"/>
+                  <setting id="MRCC.CMP2_FUNC_CLKDIV.scale" value="9" locked="false"/>
+                  <setting id="MRCC.CMP2_RR_CLKSEL.sel" value="SYSCON.FRO_HF_DIV_clock" locked="false"/>
+                  <setting id="MRCC.CTIMER0_CLKSEL.sel" value="SCG.FRO_HF_clock" locked="false"/>
+                  <setting id="MRCC.CTIMER1_CLKSEL.sel" value="SCG.FRO_HF_clock" locked="false"/>
+                  <setting id="MRCC.CTIMER2_CLKSEL.sel" value="SCG.FRO_HF_clock" locked="false"/>
+                  <setting id="MRCC.LPUART2_CLKSEL.sel" value="SYSCON.FRO_12M_DIV_clock" locked="false"/>
+                  <setting id="MRCC.TRACE_CLKDIV.scale" value="2" locked="true"/>
+                  <setting id="SCG.FREQ_SEL.scale" value="1" locked="false"/>
+                  <setting id="SYSCON.AHBCLKDIV.scale" value="1" locked="true"/>
+                  <setting id="SYSCON.FROHFDIV.scale" value="1" locked="true"/>
+               </clock_settings>
+               <called_from_default_init>true</called_from_default_init>
+            </clock_configuration>
+         </clock_configurations>
+      </clocks>
+      <dcdx name="DCDx" version="4.0" enabled="false" update_project_code="true">
+         <generated_project_files/>
+         <dcdx_profile>
+            <processor_version>N/A</processor_version>
+         </dcdx_profile>
+         <dcdx_configurations/>
+      </dcdx>
+      <periphs name="Peripherals" version="15.0" enabled="true" update_project_code="true">
+         <dependencies>
+            <dependency resourceType="SWComponent" resourceId="middleware.fmstr" description="FreeMASTER communication driver common code is not found in the toolchain/IDE project. The project will not compile!" problem_level="2" source="Peripherals">
+               <feature name="enabled" evaluation="equal">
+                  <data type="Boolean">true</data>
+               </feature>
+            </dependency>
+            <dependency resourceType="SWComponent" resourceId="middleware.fmstr" description="An unsupported version of the FreeMASTER communication driver common code in the toolchain/IDE project. Required: ${required_value}, actual: ${actual_value}. The project might not compile correctly." problem_level="1" source="Peripherals">
+               <feature name="version" evaluation="equivalent">
+                  <data type="Version">3.0.1</data>
+               </feature>
+            </dependency>
+            <dependency resourceType="SWComponent" resourceId="platform.drivers.aoi" description="AOI Driver is not found in the toolchain/IDE project. The project will not compile!" problem_level="2" source="Peripherals">
+               <feature name="enabled" evaluation="equal">
+                  <data type="Boolean">true</data>
+               </feature>
+            </dependency>
+            <dependency resourceType="SWComponent" resourceId="platform.drivers.aoi" description="An unsupported version of the AOI Driver in the toolchain/IDE project. Required: ${required_value}, actual: ${actual_value}. The project might not compile correctly." problem_level="1" source="Peripherals">
+               <feature name="version" evaluation="equivalent">
+                  <data type="Version">2.0.0</data>
+               </feature>
+            </dependency>
+            <dependency resourceType="Tool" resourceId="Pins" description="The Pins tool is required by the Peripherals tool, but it is disabled." problem_level="2" source="Peripherals">
+               <feature name="enabled" evaluation="equal">
+                  <data>true</data>
+               </feature>
+            </dependency>
+            <dependency resourceType="Tool" resourceId="Clocks" description="The Clocks tool is required by the Peripherals tool, but it is disabled." problem_level="2" source="Peripherals">
+               <feature name="enabled" evaluation="equal">
+                  <data>true</data>
+               </feature>
+            </dependency>
+         </dependencies>
+         <generated_project_files>
+            <file path="board/freemaster_cfg.h" update_enabled="true"/>
+            <file path="board/peripherals.c" update_enabled="true"/>
+            <file path="board/peripherals.h" update_enabled="true"/>
+         </generated_project_files>
+         <peripherals_profile>
+            <processor_version>26.09.10</processor_version>
+         </peripherals_profile>
+         <functional_groups>
+            <functional_group name="BOARD_InitPeripherals" uuid="8e82f470-1314-4617-a307-66cc5e5b667f" called_from_default_init="true" id_prefix="" core="cm33_core0">
+               <description></description>
+               <options/>
+               <dependencies>
+                  <dependency resourceType="PeripheralUnifiedSignal" resourceId="LPUART2.uart_rx" description="Signal RX is not routed." problem_level="1" source="Peripherals:BOARD_InitPeripherals">
+                     <feature name="routed" evaluation="equal">
+                        <data type="Boolean">true</data>
+                     </feature>
+                  </dependency>
+                  <dependency resourceType="PeripheralUnifiedSignal" resourceId="LPUART2.uart_tx" description="Signal TX is not routed." problem_level="1" source="Peripherals:BOARD_InitPeripherals">
+                     <feature name="routed" evaluation="equal">
+                        <data type="Boolean">true</data>
+                     </feature>
+                  </dependency>
+                  <dependency resourceType="SWComponent" resourceId="platform.drivers.lpuart" description="The fsl_lpuart driver is missing in the project (required for FreeMASTER)." problem_level="1" source="Peripherals:BOARD_InitPeripherals">
+                     <feature name="enabled" evaluation="equal">
+                        <data type="Boolean">true</data>
+                     </feature>
+                  </dependency>
+                  <dependency resourceType="ClockOutput" resourceId="LPUART2_clock" description="LPUART2_clock is inactive." problem_level="2" source="Peripherals:BOARD_InitPeripherals">
+                     <feature name="frequency" evaluation="greaterThan">
+                        <data type="Frequency" unit="Hz">0</data>
+                     </feature>
+                  </dependency>
+                  <dependency resourceType="PeripheralUnifiedSignal" resourceId="AOI0.aoi_in.0" description="Signal Input 0 is not routed." problem_level="1" source="Peripherals:BOARD_InitPeripherals">
+                     <feature name="routed" evaluation="">
+                        <data type="Boolean">true</data>
+                     </feature>
+                  </dependency>
+                  <dependency resourceType="PeripheralUnifiedSignal" resourceId="AOI0.aoi_out.0" description="Signal Output 0 is not routed." problem_level="1" source="Peripherals:BOARD_InitPeripherals">
+                     <feature name="routed" evaluation="">
+                        <data type="Boolean">true</data>
+                     </feature>
+                  </dependency>
+                  <dependency resourceType="PeripheralUnifiedSignal" resourceId="AOI0.aoi_in.5" description="Signal Input 5 is not routed." problem_level="1" source="Peripherals:BOARD_InitPeripherals">
+                     <feature name="routed" evaluation="">
+                        <data type="Boolean">true</data>
+                     </feature>
+                  </dependency>
+                  <dependency resourceType="PeripheralUnifiedSignal" resourceId="AOI0.aoi_out.1" description="Signal Output 1 is not routed." problem_level="1" source="Peripherals:BOARD_InitPeripherals">
+                     <feature name="routed" evaluation="">
+                        <data type="Boolean">true</data>
+                     </feature>
+                  </dependency>
+                  <dependency resourceType="PeripheralUnifiedSignal" resourceId="AOI0.aoi_in.10" description="Signal Input 10 is not routed." problem_level="1" source="Peripherals:BOARD_InitPeripherals">
+                     <feature name="routed" evaluation="">
+                        <data type="Boolean">true</data>
+                     </feature>
+                  </dependency>
+                  <dependency resourceType="PeripheralUnifiedSignal" resourceId="AOI0.aoi_out.2" description="Signal Output 2 is not routed." problem_level="1" source="Peripherals:BOARD_InitPeripherals">
+                     <feature name="routed" evaluation="">
+                        <data type="Boolean">true</data>
+                     </feature>
+                  </dependency>
+                  <dependency resourceType="PeripheralUnifiedSignal" resourceId="AOI0.aoi_in.15" description="Signal Input 15 is not routed." problem_level="1" source="Peripherals:BOARD_InitPeripherals">
+                     <feature name="routed" evaluation="">
+                        <data type="Boolean">true</data>
+                     </feature>
+                  </dependency>
+                  <dependency resourceType="PeripheralUnifiedSignal" resourceId="AOI0.aoi_out.3" description="Signal Output 3 is not routed." problem_level="1" source="Peripherals:BOARD_InitPeripherals">
+                     <feature name="routed" evaluation="">
+                        <data type="Boolean">true</data>
+                     </feature>
+                  </dependency>
+                  <dependency resourceType="PeripheralUnifiedSignal" resourceId="AOI1.aoi_in.0" description="Signal Input 0 is not routed." problem_level="1" source="Peripherals:BOARD_InitPeripherals">
+                     <feature name="routed" evaluation="">
+                        <data type="Boolean">true</data>
+                     </feature>
+                  </dependency>
+                  <dependency resourceType="PeripheralUnifiedSignal" resourceId="AOI1.aoi_out.0" description="Signal Output 0 is not routed." problem_level="1" source="Peripherals:BOARD_InitPeripherals">
+                     <feature name="routed" evaluation="">
+                        <data type="Boolean">true</data>
+                     </feature>
+                  </dependency>
+                  <dependency resourceType="PeripheralUnifiedSignal" resourceId="AOI1.aoi_in.5" description="Signal Input 5 is not routed." problem_level="1" source="Peripherals:BOARD_InitPeripherals">
+                     <feature name="routed" evaluation="">
+                        <data type="Boolean">true</data>
+                     </feature>
+                  </dependency>
+                  <dependency resourceType="PeripheralUnifiedSignal" resourceId="AOI1.aoi_out.1" description="Signal Output 1 is not routed." problem_level="1" source="Peripherals:BOARD_InitPeripherals">
+                     <feature name="routed" evaluation="">
+                        <data type="Boolean">true</data>
+                     </feature>
+                  </dependency>
+                  <dependency resourceType="PeripheralUnifiedSignal" resourceId="AOI1.aoi_in.10" description="Signal Input 10 is not routed." problem_level="1" source="Peripherals:BOARD_InitPeripherals">
+                     <feature name="routed" evaluation="">
+                        <data type="Boolean">true</data>
+                     </feature>
+                  </dependency>
+                  <dependency resourceType="PeripheralUnifiedSignal" resourceId="AOI1.aoi_out.2" description="Signal Output 2 is not routed." problem_level="1" source="Peripherals:BOARD_InitPeripherals">
+                     <feature name="routed" evaluation="">
+                        <data type="Boolean">true</data>
+                     </feature>
+                  </dependency>
+               </dependencies>
+               <instances>
+                  <instance name="NVIC" uuid="7cb0b90f-9dbe-4581-acec-911af4d298e2" type="nvic" type_id="nvic" mode="general" peripheral="NVIC" enabled="true" comment="" custom_name_enabled="false" editing_lock="false">
+                     <config_set name="nvic">
+                        <array name="interrupt_table"/>
+                        <array name="interrupts"/>
+                     </config_set>
+                  </instance>
+                  <instance name="FreeMASTER" uuid="99f4bbe8-a0c5-4bf2-b437-cd10327d160a" type="freemaster" type_id="freemaster_3.0.1" mode="general" enabled="true" comment="" custom_name_enabled="false" editing_lock="false">
+                     <config_set name="freemaster_config">
+                        <setting name="FMSTR_DISABLE" value="false"/>
+                        <setting name="initFreemaster" value="true"/>
+                        <struct name="generalConfig">
+                           <setting name="commInterface" value="serial"/>
+                           <setting name="interruptMode" value="polling"/>
+                           <setting name="initType" value="false"/>
+                           <struct name="serialConfig">
+                              <setting name="peripheralUART" value="LPUART2"/>
+                              <setting name="clockSource" value="genericUartClockSource"/>
+                              <setting name="clockSourceFreq" value="BOARD_BootClockRUN"/>
+                              <setting name="baudRate_Bps" value="115200"/>
+                              <setting name="parityMode_lpuart" value="kLPUART_ParityDisabled"/>
+                              <setting name="stopBitCount_lpuart" value="kLPUART_OneStopBit"/>
+                              <setting name="dataBitsCount" value="kLPUART_EightDataBits"/>
+                              <setting name="enableUserInit" value="false"/>
+                              <struct name="user_init">
+                                 <setting name="initFunctionID" value="SERIAL_communication_init"/>
+                              </struct>
+                              <setting name="enable_rx_tx_irq" value="true"/>
+                              <struct name="interrupt_rx_tx">
+                                 <setting name="IRQn" value="LPUART0_IRQn"/>
+                                 <setting name="enable_interrrupt" value="enabled"/>
+                                 <setting name="intmuxChannel" value="0"/>
+                                 <setting name="enable_priority" value="false"/>
+                                 <setting name="priority" value="0"/>
+                                 <setting name="useDefaultISR" value="true"/>
+                                 <setting name="enable_custom_name" value="false"/>
+                                 <setting name="handler_custom_name" value=""/>
+                              </struct>
+                              <setting name="enable_err_irq" value="true"/>
+                              <struct name="interrupt_error">
+                                 <setting name="IRQn" value="LPUART0_IRQn"/>
+                                 <setting name="enable_interrrupt" value="enabled"/>
+                                 <setting name="intmuxChannel" value="0"/>
+                                 <setting name="enable_priority" value="false"/>
+                                 <setting name="priority" value="0"/>
+                                 <setting name="useDefaultISR" value="true"/>
+                                 <setting name="enable_custom_name" value="false"/>
+                                 <setting name="handler_custom_name" value=""/>
+                              </struct>
+                           </struct>
+                           <struct name="canConfig" quick_selection="QuickSelection1">
+                              <setting name="peripheralCAN" value="CAN0"/>
+                              <setting name="generic_can_driver_version" value="2.15.0"/>
+                              <setting name="clockSource" value=""/>
+                              <setting name="clockSourceFreq" value="ClocksTool_DefaultInit"/>
+                              <struct name="flexcanConfig">
+                                 <setting name="baudRate" value="500000"/>
+                              </struct>
+                              <setting name="enableUserInit" value="false"/>
+                              <struct name="user_init">
+                                 <setting name="initFunctionID" value="CAN_communication_init"/>
+                              </struct>
+                              <setting name="enable_flexcan_mb_irq" value="true"/>
+                              <struct name="flexcan_interrupt_mb">
+                                 <setting name="IRQn" value="CAN0_IRQn"/>
+                                 <setting name="enable_interrrupt" value="enabled"/>
+                                 <setting name="intmuxChannel" value="0"/>
+                                 <setting name="enable_priority" value="false"/>
+                                 <setting name="priority" value="0"/>
+                                 <setting name="useDefaultISR" value="true"/>
+                                 <setting name="enable_custom_name" value="false"/>
+                                 <setting name="handler_custom_name" value=""/>
+                              </struct>
+                           </struct>
+                           <struct name="pdbdmConfig">
+                              <setting name="FMSTR_PDBDM_USER_BUFFER" value="false"/>
+                              <setting name="pdbdmBuffer" value="default"/>
+                           </struct>
+                           <setting name="FMSTR_FLEXCAN_TXMB" value="1"/>
+                           <setting name="FMSTR_FLEXCAN_RXMB" value="2"/>
+                           <struct name="mcanRamConfig">
+                              <setting name="RAMbufferType" value="default"/>
+                              <setting name="bufferAddressValue" value="0x20020000"/>
+                              <setting name="bufferAddress" value="(uint32_t)FreeMASTER_MCAN_RAM"/>
+                              <setting name="bufferExternDef" value="uint32_t FreeMASTER_MCAN_RAM[]"/>
+                              <setting name="mcan_tx" value="32"/>
+                              <setting name="mcan_rx" value="16"/>
+                           </struct>
+                           <setting name="FMSTR_COMM_BUFFER_SIZE" value="autoSize"/>
+                           <setting name="FMSTR_COMM_RQUEUE_SIZE" value="32"/>
+                           <setting name="FMSTR_USE_SCOPE" value="1"/>
+                           <setting name="FMSTR_MAX_SCOPE_VARS" value="8"/>
+                           <setting name="FMSTR_REC_FLOAT_TRIG" value="false"/>
+                           <array name="recorders">
+                              <struct name="0">
+                                 <struct name="recID">
+                                    <setting name="enableCustomID" value="false"/>
+                                 </struct>
+                                 <setting name="nameRec" value="Description of recorder 0"/>
+                                 <struct name="recBuff">
+                                    <setting name="customBuffer" value="false"/>
+                                    <setting name="bufferAddress" value="FreeMASTER_RecBuffer0"/>
+                                    <setting name="bufferExternDef" value="FMSTR_U8 FreeMASTER_RecBuffer0[1024]"/>
+                                    <setting name="bufferSize" value="32768"/>
+                                 </struct>
+                                 <setting name="basePeriod_ns" value="83333"/>
+                                 <setting name="recInit" value="true"/>
+                              </struct>
+                           </array>
+                           <setting name="FMSTR_USE_TSA" value="false"/>
+                           <setting name="FMSTR_USE_TSA_INROM" value="true"/>
+                           <setting name="FMSTR_USE_TSA_SAFETY" value="true"/>
+                           <setting name="FMSTR_USE_TSA_DYNAMIC" value="false"/>
+                           <setting name="tsaBufferInit" value="false"/>
+                           <struct name="tsaBuff">
+                              <setting name="customBuffer" value="false"/>
+                              <setting name="bufferAddress" value="FreeMASTER_TSA_buffer"/>
+                              <setting name="bufferExternDef" value="FMSTR_ADDR FreeMASTER_TSA_buffer[TSA_TABLE_SIZE]"/>
+                              <setting name="bufferSize" value="(5 * sizeof(FMSTR_TSA_ENTRY))"/>
+                           </struct>
+                           <array name="pipes"/>
+                           <setting name="FMSTR_USE_READMEM" value="true"/>
+                           <setting name="FMSTR_USE_WRITEMEM" value="true"/>
+                           <setting name="FMSTR_USE_WRITEMEMMASK" value="true"/>
+                           <setting name="passR" value=""/>
+                           <setting name="passRW" value=""/>
+                           <setting name="passRWF" value=""/>
+                           <setting name="FMSTR_USE_HASHED_PASSWORDS" value="false"/>
+                           <setting name="FMSTR_USE_APPCMD" value="false"/>
+                           <setting name="FMSTR_APPCMD_BUFF_SIZE" value="32"/>
+                           <setting name="FMSTR_MAX_APPCMD_CALLS" value="8"/>
+                           <setting name="FMSTR_DEBUG_LEVEL" value="0"/>
+                           <setting name="FMSTR_DEBUG_PRINTF" value="debug_console"/>
+                           <setting name="FMSTR_DEBUG_TX" value="false"/>
+                           <setting name="FMSTR_CUSTOM_INCLUDES" value=""/>
+                           <setting name="FMSTR_CUSTOM_OPTIONS" value=""/>
+                        </struct>
+                        <struct name="freemaster_codegenerator"/>
+                     </config_set>
+                  </instance>
+                  <instance name="AOI0" uuid="4fd7871e-f0a7-47c1-a9d7-2ff8adbdef2d" type="aoi" type_id="aoi_2.0.0" mode="AOI" peripheral="AOI0" enabled="true" comment="" custom_name_enabled="false" editing_lock="false">
+                     <config_set name="fsl_aoi">
+                        <array name="events">
+                           <struct name="0">
+                              <array name="product_terms">
+                                 <struct name="0">
+                                    <setting name="input0" value="IN.0"/>
+                                    <setting name="input1" value="kAOI_LogicOne"/>
+                                    <setting name="input2" value="kAOI_LogicOne"/>
+                                    <setting name="input3" value="kAOI_LogicOne"/>
+                                 </struct>
+                                 <struct name="1">
+                                    <setting name="input0" value="kAOI_LogicZero"/>
+                                    <setting name="input1" value="kAOI_LogicZero"/>
+                                    <setting name="input2" value="kAOI_LogicZero"/>
+                                    <setting name="input3" value="kAOI_LogicZero"/>
+                                 </struct>
+                                 <struct name="2">
+                                    <setting name="input0" value="kAOI_LogicZero"/>
+                                    <setting name="input1" value="kAOI_LogicZero"/>
+                                    <setting name="input2" value="kAOI_LogicZero"/>
+                                    <setting name="input3" value="kAOI_LogicZero"/>
+                                 </struct>
+                                 <struct name="3">
+                                    <setting name="input0" value="kAOI_LogicZero"/>
+                                    <setting name="input1" value="kAOI_LogicZero"/>
+                                    <setting name="input2" value="kAOI_LogicZero"/>
+                                    <setting name="input3" value="kAOI_LogicZero"/>
+                                 </struct>
+                              </array>
+                              <setting name="define" value="true"/>
+                              <setting name="initialize" value="true"/>
+                           </struct>
+                           <struct name="1">
+                              <array name="product_terms">
+                                 <struct name="0">
+                                    <setting name="input0" value="kAOI_LogicOne"/>
+                                    <setting name="input1" value="IN.5"/>
+                                    <setting name="input2" value="kAOI_LogicOne"/>
+                                    <setting name="input3" value="kAOI_LogicOne"/>
+                                 </struct>
+                                 <struct name="1">
+                                    <setting name="input0" value="kAOI_LogicZero"/>
+                                    <setting name="input1" value="kAOI_LogicZero"/>
+                                    <setting name="input2" value="kAOI_LogicZero"/>
+                                    <setting name="input3" value="kAOI_LogicZero"/>
+                                 </struct>
+                                 <struct name="2">
+                                    <setting name="input0" value="kAOI_LogicZero"/>
+                                    <setting name="input1" value="kAOI_LogicZero"/>
+                                    <setting name="input2" value="kAOI_LogicZero"/>
+                                    <setting name="input3" value="kAOI_LogicZero"/>
+                                 </struct>
+                                 <struct name="3">
+                                    <setting name="input0" value="kAOI_LogicZero"/>
+                                    <setting name="input1" value="kAOI_LogicZero"/>
+                                    <setting name="input2" value="kAOI_LogicZero"/>
+                                    <setting name="input3" value="kAOI_LogicZero"/>
+                                 </struct>
+                              </array>
+                              <setting name="define" value="true"/>
+                              <setting name="initialize" value="true"/>
+                           </struct>
+                           <struct name="2">
+                              <array name="product_terms">
+                                 <struct name="0">
+                                    <setting name="input0" value="kAOI_LogicOne"/>
+                                    <setting name="input1" value="kAOI_LogicOne"/>
+                                    <setting name="input2" value="IN.10"/>
+                                    <setting name="input3" value="kAOI_LogicOne"/>
+                                 </struct>
+                                 <struct name="1">
+                                    <setting name="input0" value="kAOI_LogicZero"/>
+                                    <setting name="input1" value="kAOI_LogicZero"/>
+                                    <setting name="input2" value="kAOI_LogicZero"/>
+                                    <setting name="input3" value="kAOI_LogicZero"/>
+                                 </struct>
+                                 <struct name="2">
+                                    <setting name="input0" value="kAOI_LogicZero"/>
+                                    <setting name="input1" value="kAOI_LogicZero"/>
+                                    <setting name="input2" value="kAOI_LogicZero"/>
+                                    <setting name="input3" value="kAOI_LogicZero"/>
+                                 </struct>
+                                 <struct name="3">
+                                    <setting name="input0" value="kAOI_LogicZero"/>
+                                    <setting name="input1" value="kAOI_LogicZero"/>
+                                    <setting name="input2" value="kAOI_LogicZero"/>
+                                    <setting name="input3" value="kAOI_LogicZero"/>
+                                 </struct>
+                              </array>
+                              <setting name="define" value="true"/>
+                              <setting name="initialize" value="true"/>
+                           </struct>
+                           <struct name="3">
+                              <array name="product_terms">
+                                 <struct name="0">
+                                    <setting name="input0" value="kAOI_LogicZero"/>
+                                    <setting name="input1" value="kAOI_LogicZero"/>
+                                    <setting name="input2" value="kAOI_LogicZero"/>
+                                    <setting name="input3" value="kAOI_LogicZero"/>
+                                 </struct>
+                                 <struct name="1">
+                                    <setting name="input0" value="kAOI_LogicZero"/>
+                                    <setting name="input1" value="kAOI_LogicZero"/>
+                                    <setting name="input2" value="kAOI_LogicZero"/>
+                                    <setting name="input3" value="kAOI_LogicZero"/>
+                                 </struct>
+                                 <struct name="2">
+                                    <setting name="input0" value="kAOI_LogicZero"/>
+                                    <setting name="input1" value="kAOI_LogicZero"/>
+                                    <setting name="input2" value="kAOI_LogicZero"/>
+                                    <setting name="input3" value="kAOI_LogicZero"/>
+                                 </struct>
+                                 <struct name="3">
+                                    <setting name="input0" value="kAOI_LogicOne"/>
+                                    <setting name="input1" value="kAOI_LogicOne"/>
+                                    <setting name="input2" value="kAOI_LogicOne"/>
+                                    <setting name="input3" value="IN.15"/>
+                                 </struct>
+                              </array>
+                              <setting name="define" value="true"/>
+                              <setting name="initialize" value="true"/>
+                           </struct>
+                        </array>
+                     </config_set>
+                  </instance>
+                  <instance name="AOI1" uuid="ac23ab3a-2af2-4656-8397-2e79276ab5d4" type="aoi" type_id="aoi_2.0.0" mode="AOI" peripheral="AOI1" enabled="true" comment="" custom_name_enabled="false" editing_lock="false">
+                     <config_set name="fsl_aoi">
+                        <array name="events">
+                           <struct name="0">
+                              <array name="product_terms">
+                                 <struct name="0">
+                                    <setting name="input0" value="IN.0"/>
+                                    <setting name="input1" value="kAOI_LogicOne"/>
+                                    <setting name="input2" value="kAOI_LogicOne"/>
+                                    <setting name="input3" value="kAOI_LogicOne"/>
+                                 </struct>
+                                 <struct name="1">
+                                    <setting name="input0" value="kAOI_LogicZero"/>
+                                    <setting name="input1" value="kAOI_LogicZero"/>
+                                    <setting name="input2" value="kAOI_LogicZero"/>
+                                    <setting name="input3" value="kAOI_LogicZero"/>
+                                 </struct>
+                                 <struct name="2">
+                                    <setting name="input0" value="kAOI_LogicZero"/>
+                                    <setting name="input1" value="kAOI_LogicZero"/>
+                                    <setting name="input2" value="kAOI_LogicZero"/>
+                                    <setting name="input3" value="kAOI_LogicZero"/>
+                                 </struct>
+                                 <struct name="3">
+                                    <setting name="input0" value="kAOI_LogicZero"/>
+                                    <setting name="input1" value="kAOI_LogicZero"/>
+                                    <setting name="input2" value="kAOI_LogicZero"/>
+                                    <setting name="input3" value="kAOI_LogicZero"/>
+                                 </struct>
+                              </array>
+                              <setting name="define" value="true"/>
+                              <setting name="initialize" value="true"/>
+                           </struct>
+                           <struct name="1">
+                              <array name="product_terms">
+                                 <struct name="0">
+                                    <setting name="input0" value="kAOI_LogicOne"/>
+                                    <setting name="input1" value="IN.5"/>
+                                    <setting name="input2" value="kAOI_LogicOne"/>
+                                    <setting name="input3" value="kAOI_LogicOne"/>
+                                 </struct>
+                                 <struct name="1">
+                                    <setting name="input0" value="kAOI_LogicZero"/>
+                                    <setting name="input1" value="kAOI_LogicZero"/>
+                                    <setting name="input2" value="kAOI_LogicZero"/>
+                                    <setting name="input3" value="kAOI_LogicZero"/>
+                                 </struct>
+                                 <struct name="2">
+                                    <setting name="input0" value="kAOI_LogicZero"/>
+                                    <setting name="input1" value="kAOI_LogicZero"/>
+                                    <setting name="input2" value="kAOI_LogicZero"/>
+                                    <setting name="input3" value="kAOI_LogicZero"/>
+                                 </struct>
+                                 <struct name="3">
+                                    <setting name="input0" value="kAOI_LogicZero"/>
+                                    <setting name="input1" value="kAOI_LogicZero"/>
+                                    <setting name="input2" value="kAOI_LogicZero"/>
+                                    <setting name="input3" value="kAOI_LogicZero"/>
+                                 </struct>
+                              </array>
+                              <setting name="define" value="true"/>
+                              <setting name="initialize" value="true"/>
+                           </struct>
+                           <struct name="2">
+                              <array name="product_terms">
+                                 <struct name="0">
+                                    <setting name="input0" value="kAOI_LogicOne"/>
+                                    <setting name="input1" value="kAOI_LogicOne"/>
+                                    <setting name="input2" value="IN.10"/>
+                                    <setting name="input3" value="kAOI_LogicOne"/>
+                                 </struct>
+                                 <struct name="1">
+                                    <setting name="input0" value="kAOI_LogicZero"/>
+                                    <setting name="input1" value="kAOI_LogicZero"/>
+                                    <setting name="input2" value="kAOI_LogicZero"/>
+                                    <setting name="input3" value="kAOI_LogicZero"/>
+                                 </struct>
+                                 <struct name="2">
+                                    <setting name="input0" value="kAOI_LogicZero"/>
+                                    <setting name="input1" value="kAOI_LogicZero"/>
+                                    <setting name="input2" value="kAOI_LogicZero"/>
+                                    <setting name="input3" value="kAOI_LogicZero"/>
+                                 </struct>
+                                 <struct name="3">
+                                    <setting name="input0" value="kAOI_LogicZero"/>
+                                    <setting name="input1" value="kAOI_LogicZero"/>
+                                    <setting name="input2" value="kAOI_LogicZero"/>
+                                    <setting name="input3" value="kAOI_LogicZero"/>
+                                 </struct>
+                              </array>
+                              <setting name="define" value="true"/>
+                              <setting name="initialize" value="true"/>
+                           </struct>
+                           <struct name="3">
+                              <array name="product_terms">
+                                 <struct name="0">
+                                    <setting name="input0" value="kAOI_LogicZero"/>
+                                    <setting name="input1" value="kAOI_LogicZero"/>
+                                    <setting name="input2" value="kAOI_LogicZero"/>
+                                    <setting name="input3" value="kAOI_LogicZero"/>
+                                 </struct>
+                                 <struct name="1">
+                                    <setting name="input0" value="kAOI_LogicZero"/>
+                                    <setting name="input1" value="kAOI_LogicZero"/>
+                                    <setting name="input2" value="kAOI_LogicZero"/>
+                                    <setting name="input3" value="kAOI_LogicZero"/>
+                                 </struct>
+                                 <struct name="2">
+                                    <setting name="input0" value="kAOI_LogicZero"/>
+                                    <setting name="input1" value="kAOI_LogicZero"/>
+                                    <setting name="input2" value="kAOI_LogicZero"/>
+                                    <setting name="input3" value="kAOI_LogicZero"/>
+                                 </struct>
+                                 <struct name="3">
+                                    <setting name="input0" value="kAOI_LogicZero"/>
+                                    <setting name="input1" value="kAOI_LogicZero"/>
+                                    <setting name="input2" value="kAOI_LogicZero"/>
+                                    <setting name="input3" value="kAOI_LogicZero"/>
+                                 </struct>
+                              </array>
+                              <setting name="define" value="false"/>
+                              <setting name="initialize" value="false"/>
+                           </struct>
+                        </array>
+                     </config_set>
+                  </instance>
+               </instances>
+            </functional_group>
+         </functional_groups>
+         <components>
+            <component name="system" uuid="4c733a12-fbad-49c7-a55c-ba1bf06e7b39" type_id="system">
+               <config_set_global name="global_system_definitions">
+                  <setting name="user_definitions" value=""/>
+                  <setting name="user_includes" value=""/>
+                  <setting name="global_init" value=""/>
+               </config_set_global>
+            </component>
+            <component name="uart_cmsis_common" uuid="af10f168-7150-48a3-92ac-c242dd3d093c" type_id="uart_cmsis_common">
+               <config_set_global name="global_USART_CMSIS_common" quick_selection="default"/>
+            </component>
+            <component name="msg" uuid="84780e6d-d6d4-4f7d-a388-477a75c89dfd" type_id="msg">
+               <config_set_global name="global_messages"/>
+            </component>
+            <component name="gpio_adapter_common" uuid="b33d07fd-5a2f-45a1-8e11-6fe89f905e10" type_id="gpio_adapter_common">
+               <config_set_global name="global_gpio_adapter_common" quick_selection="default"/>
+            </component>
+            <component name="generic_uart" uuid="9f769561-ae73-4e42-9d14-6eece03effdb" type_id="generic_uart">
+               <config_set_global name="global_uart"/>
+            </component>
+            <component name="generic_enet" uuid="bbcd8ba6-3a17-4a42-a034-9cd2667783e1" type_id="generic_enet">
+               <config_set_global name="global_enet"/>
+            </component>
+            <component name="generic_can" uuid="ad0314ec-b8fe-47ed-aa94-f2551ce49be1" type_id="generic_can">
+               <config_set_global name="global_can"/>
+            </component>
+         </components>
+      </periphs>
+      <tee name="TEE" version="12.0" enabled="false" update_project_code="true">
+         <generated_project_files/>
+         <tee_profile>
+            <processor_version>N/A</processor_version>
+         </tee_profile>
+      </tee>
+   </tools>
+</configuration>
